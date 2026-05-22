@@ -1,0 +1,1724 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VoiceStack · Onboarding Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+/* ---------- VoiceStack Brand Tokens ---------- */
+:root{
+  --vs-violet:#4A3CE1;
+  --vs-violet-700:#3A2EC4;
+  --vs-violet-50p:#A49DF0;
+  --vs-violet-15p:#E4E2FB;
+  --vs-dark:#221C66;
+  --vs-black:#0B0B14;
+  --vs-white:#FFFFFF;
+
+  --ink-900:#0F1024;
+  --ink-700:#2A2C44;
+  --ink-500:#5A5E7A;
+  --ink-400:#7E83A0;
+  --ink-300:#B7BACC;
+  --ink-200:#D9DBE7;
+  --ink-100:#EEF0F7;
+  --ink-50:#F6F7FB;
+  --line:#E6E8F1;
+
+  --ok:#16A36B;
+  --ok-bg:#E5F7EE;
+  --warn:#D97706;
+  --warn-bg:#FEF2E0;
+  --danger:#DC2626;
+  --danger-bg:#FDE8E8;
+  --info:#2563EB;
+  --info-bg:#E1ECFE;
+
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:22px;
+  --shadow-sm:0 1px 2px rgba(15,16,36,.06), 0 1px 1px rgba(15,16,36,.04);
+  --shadow-md:0 2px 6px rgba(15,16,36,.06), 0 8px 24px rgba(15,16,36,.06);
+  --shadow-lg:0 10px 40px rgba(34,28,102,.12);
+  --sidebar-w:248px;
+  --topbar-h:64px;
+
+  --font-display:'Manrope',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-body:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--ink-50);color:var(--ink-900);font-family:var(--font-body);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{font-family:var(--font-display);margin:0;letter-spacing:-.01em}
+h1{font-size:24px;font-weight:700}
+h2{font-size:18px;font-weight:700}
+h3{font-size:15px;font-weight:600}
+button{font-family:inherit;cursor:pointer;border:0;background:transparent}
+a{color:inherit;text-decoration:none}
+
+/* ---------- App Shell ---------- */
+.app{display:grid;grid-template-columns:var(--sidebar-w) 1fr;min-height:100vh}
+
+/* ---- Sidebar ---- */
+.sidebar{
+  background:linear-gradient(180deg,#1A1655 0%, #221C66 55%, #15103F 100%);
+  color:#fff;position:sticky;top:0;height:100vh;padding:20px 14px;display:flex;flex-direction:column;gap:18px;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 14px 8px;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand-mark{
+  width:36px;height:36px;border-radius:9px;background:var(--vs-violet);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 18px rgba(74,60,225,.45)
+}
+.brand-mark svg{width:20px;height:20px}
+.brand-name{font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:-.01em}
+.brand-sub{font-size:11px;color:rgba(255,255,255,.55);margin-top:1px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+
+.nav-section{margin-top:4px}
+.nav-label{font-size:10.5px;letter-spacing:.12em;color:rgba(255,255,255,.45);text-transform:uppercase;font-weight:600;padding:0 10px;margin:8px 0 6px}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;color:rgba(255,255,255,.78);
+  font-size:13.5px;font-weight:500;cursor:pointer;transition:background .15s,color .15s;position:relative
+}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-item.active{background:rgba(255,255,255,.10);color:#fff}
+.nav-item.active::before{
+  content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--vs-violet-50p)
+}
+.nav-item svg{width:18px;height:18px;flex-shrink:0;opacity:.9}
+.nav-badge{margin-left:auto;background:var(--vs-violet);color:#fff;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px}
+.nav-badge.muted{background:rgba(255,255,255,.14);color:rgba(255,255,255,.75)}
+
+.geo-box{margin-top:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px}
+.geo-box-h{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:600;margin-bottom:8px}
+.geo-pills{display:flex;gap:6px;flex-wrap:wrap}
+.geo-pill{font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:6px;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.85);cursor:pointer}
+.geo-pill.on{background:#fff;color:var(--vs-dark);border-color:#fff}
+
+/* ---- Topbar ---- */
+.topbar{
+  position:sticky;top:0;z-index:30;height:var(--topbar-h);background:#fff;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:14px;padding:0 24px
+}
+.crumbs{display:flex;align-items:center;gap:8px;color:var(--ink-400);font-size:13px;font-weight:500}
+.crumbs .cur{color:var(--ink-900);font-weight:600}
+.search{
+  flex:1;max-width:520px;margin-left:14px;background:var(--ink-50);border:1px solid transparent;border-radius:10px;
+  display:flex;align-items:center;gap:8px;padding:8px 12px;color:var(--ink-500)
+}
+.search input{flex:1;border:0;outline:0;background:transparent;font-size:13.5px;color:var(--ink-900);font-family:inherit}
+.search kbd{font-size:11px;color:var(--ink-400);background:#fff;border:1px solid var(--line);padding:2px 6px;border-radius:5px;font-family:inherit;font-weight:600}
+
+.topbar-spacer{flex:1}
+.role-switch{display:inline-flex;background:var(--ink-50);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.role-switch button{
+  font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:7px;color:var(--ink-500);display:inline-flex;align-items:center;gap:6px
+}
+.role-switch button.on{background:#fff;color:var(--vs-dark);box-shadow:var(--shadow-sm)}
+.role-switch svg{width:14px;height:14px}
+
+.icon-btn{
+  width:36px;height:36px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-500);
+  background:transparent;position:relative
+}
+.icon-btn:hover{background:var(--ink-50)}
+.icon-btn .dot{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--danger);border:2px solid #fff}
+.icon-btn svg{width:18px;height:18px}
+
+.avatar{
+  width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#4A3CE1,#A49DF0);
+  color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display)
+}
+
+/* ---- Main ---- */
+.main{display:flex;flex-direction:column;min-width:0}
+.content{padding:24px 28px 60px;max-width:1480px;width:100%;margin:0 auto}
+.page-head{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.page-head .lead{flex:1;min-width:240px}
+.page-head h1{display:flex;align-items:center;gap:10px}
+.page-sub{color:var(--ink-500);font-size:13.5px;margin-top:4px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:9px;font-weight:600;font-size:13px;border:1px solid transparent;transition:all .15s;cursor:pointer}
+.btn svg{width:15px;height:15px}
+.btn-primary{background:var(--vs-violet);color:#fff;box-shadow:0 4px 14px rgba(74,60,225,.25)}
+.btn-primary:hover{background:var(--vs-violet-700)}
+.btn-secondary{background:#fff;color:var(--ink-900);border-color:var(--line)}
+.btn-secondary:hover{border-color:var(--ink-300)}
+.btn-ghost{background:transparent;color:var(--ink-500)}
+.btn-ghost:hover{background:var(--ink-100);color:var(--ink-900)}
+
+/* Cards */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm)}
+.card-h{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.card-h h2{flex:1}
+.card-h .h-sub{color:var(--ink-400);font-size:12.5px;margin-top:2px;font-weight:500}
+.card-body{padding:16px 18px}
+.card-pad-0{padding:0}
+
+/* Pills, status */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;letter-spacing:.01em;white-space:nowrap}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill-ok{background:var(--ok-bg);color:var(--ok)}
+.pill-warn{background:var(--warn-bg);color:var(--warn)}
+.pill-danger{background:var(--danger-bg);color:var(--danger)}
+.pill-info{background:var(--info-bg);color:var(--info)}
+.pill-violet{background:var(--vs-violet-15p);color:var(--vs-violet)}
+.pill-muted{background:var(--ink-100);color:var(--ink-500)}
+
+/* KPI grid */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
+@media(max-width:1280px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:780px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;position:relative;overflow:hidden}
+.kpi-label{color:var(--ink-500);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:6px}
+.kpi-val{font-family:var(--font-display);font-weight:700;font-size:30px;letter-spacing:-.02em;margin-top:6px;color:var(--ink-900);line-height:1.05}
+.kpi-delta{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;margin-top:8px;padding:2px 8px;border-radius:6px}
+.kpi-delta.up{color:var(--ok);background:var(--ok-bg)}
+.kpi-delta.down{color:var(--danger);background:var(--danger-bg)}
+.kpi-delta.flat{color:var(--ink-500);background:var(--ink-100)}
+.kpi-spark{position:absolute;right:14px;bottom:12px;width:84px;height:34px;opacity:.85}
+.kpi.accent{background:linear-gradient(135deg, #221C66 0%, #4A3CE1 100%);color:#fff;border:0}
+.kpi.accent .kpi-label{color:rgba(255,255,255,.7)}
+.kpi.accent .kpi-val{color:#fff}
+.kpi.accent .kpi-delta{background:rgba(255,255,255,.15);color:#fff}
+
+/* Layout grids */
+.row{display:grid;gap:18px}
+.row-2{grid-template-columns:1.6fr .9fr}
+.row-3{grid-template-columns:1fr 1fr 1fr}
+.row-12{grid-template-columns:1.2fr .8fr}
+@media(max-width:1100px){.row-2,.row-12{grid-template-columns:1fr}}
+
+/* Pipeline stages (overview) */
+.stages{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+.stage{
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 10px;
+  display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:all .12s;min-width:0
+}
+.stage:hover{border-color:var(--vs-violet-50p);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.stage-num{font-family:var(--font-display);font-weight:700;font-size:22px;color:var(--ink-900);letter-spacing:-.02em}
+.stage-name{font-size:11px;font-weight:600;color:var(--ink-500);line-height:1.25;height:28px;overflow:hidden}
+.stage-bar{height:4px;background:var(--ink-100);border-radius:3px;overflow:hidden;margin-top:4px}
+.stage-bar > span{display:block;height:100%;background:var(--vs-violet)}
+@media(max-width:1100px){.stages{grid-template-columns:repeat(4,1fr)}}
+
+/* Account table */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-400);padding:12px 16px;border-bottom:1px solid var(--line);background:var(--ink-50)}
+.tbl td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr:hover td{background:#FAFAFE}
+.cust{display:flex;align-items:center;gap:10px}
+.cust-logo{width:34px;height:34px;border-radius:8px;background:var(--vs-violet-15p);color:var(--vs-violet);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--font-display);font-size:12px;flex-shrink:0}
+.cust-name{font-weight:600;color:var(--ink-900);font-size:13.5px}
+.cust-sub{font-size:11.5px;color:var(--ink-400);margin-top:1px}
+.progress{display:flex;align-items:center;gap:8px}
+.progress-bar{width:80px;height:6px;background:var(--ink-100);border-radius:4px;overflow:hidden}
+.progress-bar > span{display:block;height:100%;background:var(--vs-violet);border-radius:4px}
+.progress-val{font-size:12px;font-weight:600;color:var(--ink-500);min-width:30px}
+
+.avatar-sm{width:26px;height:26px;border-radius:50%;background:var(--vs-violet-15p);color:var(--vs-violet);font-weight:700;font-size:10.5px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display)}
+.avatar-stack{display:flex}
+.avatar-stack .avatar-sm{margin-left:-7px;border:2px solid #fff}
+.avatar-stack .avatar-sm:first-child{margin-left:0}
+
+/* Kanban */
+.kanban{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px}
+.kcol{flex:0 0 280px;background:var(--ink-50);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 220px)}
+.kcol-h{display:flex;align-items:center;gap:8px;padding:4px 6px}
+.kcol-h .name{font-weight:700;font-size:12.5px;font-family:var(--font-display);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-700)}
+.kcol-h .count{font-size:11px;font-weight:700;background:#fff;border:1px solid var(--line);color:var(--ink-500);padding:1px 7px;border-radius:999px}
+.kcol-h .dot{width:8px;height:8px;border-radius:50%}
+.kcol-cards{display:flex;flex-direction:column;gap:8px;overflow-y:auto;padding:0 2px 4px}
+.kcard{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:.12s;box-shadow:var(--shadow-sm)}
+.kcard:hover{transform:translateY(-1px);box-shadow:var(--shadow-md);border-color:var(--vs-violet-50p)}
+.kcard-h{display:flex;align-items:center;gap:8px}
+.kcard-name{font-weight:600;font-size:13px;color:var(--ink-900);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kcard-meta{display:flex;gap:8px;font-size:11.5px;color:var(--ink-500);align-items:center;flex-wrap:wrap}
+.kcard-meta svg{width:13px;height:13px}
+.kcard-foot{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:2px}
+
+/* Tabs */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tab{padding:10px 14px;font-size:13px;font-weight:600;color:var(--ink-500);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink-900)}
+.tab.on{color:var(--vs-violet);border-bottom-color:var(--vs-violet)}
+
+/* Timeline */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--ink-200)}
+.tl-item{position:relative;margin-bottom:18px}
+.tl-dot{position:absolute;left:-22px;top:4px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--vs-violet)}
+.tl-dot.done{background:var(--vs-violet);border-color:var(--vs-violet)}
+.tl-dot.warn{border-color:var(--warn)}
+.tl-title{font-size:13.5px;font-weight:600;color:var(--ink-900)}
+.tl-meta{font-size:12px;color:var(--ink-500);margin-top:2px}
+
+/* Milestone */
+.milestones{display:flex;gap:0;overflow-x:auto;padding:6px 0}
+.ms{flex:1;min-width:120px;display:flex;flex-direction:column;align-items:flex-start;padding:14px 16px;border-radius:12px;position:relative}
+.ms-step{display:flex;align-items:center;gap:8px}
+.ms-circle{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--ink-200);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--ink-400);font-family:var(--font-display)}
+.ms.done .ms-circle{background:var(--vs-violet);border-color:var(--vs-violet);color:#fff}
+.ms.on .ms-circle{background:#fff;border-color:var(--vs-violet);color:var(--vs-violet)}
+.ms.on{background:var(--vs-violet-15p)}
+.ms-name{font-size:12px;font-weight:600;color:var(--ink-500);margin-top:8px}
+.ms.done .ms-name{color:var(--ink-700)}
+.ms.on .ms-name{color:var(--vs-violet)}
+.ms-date{font-size:11px;color:var(--ink-400);margin-top:2px}
+.ms-line{position:absolute;top:25px;right:-6px;width:12px;height:2px;background:var(--ink-200);z-index:0}
+.ms.done + .ms .ms-line, .ms.done .ms-line{background:var(--vs-violet)}
+
+/* Doc list */
+.doc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:900px){.doc-grid{grid-template-columns:1fr}}
+.doc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px;transition:.12s}
+.doc:hover{border-color:var(--vs-violet-50p);box-shadow:var(--shadow-sm)}
+.doc-ico{width:40px;height:40px;border-radius:10px;background:var(--vs-violet-15p);color:var(--vs-violet);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.doc-name{font-weight:600;font-size:13.5px;color:var(--ink-900)}
+.doc-meta{font-size:11.5px;color:var(--ink-400);margin-top:2px}
+.doc-actions{margin-left:auto;display:flex;gap:6px}
+
+/* Training cards */
+.train-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.train-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.train-grid{grid-template-columns:1fr}}
+.train{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:.15s;display:flex;flex-direction:column}
+.train:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.train-thumb{height:130px;background:linear-gradient(135deg,var(--vs-violet),var(--vs-dark));position:relative;display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden}
+.train-thumb::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.2),transparent 50%)}
+.train-thumb svg{width:38px;height:38px;z-index:2;opacity:.92}
+.train-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.train-title{font-weight:600;font-size:14px;color:var(--ink-900)}
+.train-meta{font-size:11.5px;color:var(--ink-400)}
+
+/* Comm thread */
+.thread{display:flex;flex-direction:column;gap:14px}
+.msg{display:flex;gap:10px;align-items:flex-start}
+.msg .avatar-sm{width:30px;height:30px;font-size:12px;flex-shrink:0}
+.msg-bubble{background:var(--ink-50);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--ink-700);max-width:560px}
+.msg-from{font-weight:700;color:var(--ink-900);font-size:12.5px;margin-bottom:2px;font-family:var(--font-display);display:flex;align-items:center;gap:8px}
+.msg-from .when{color:var(--ink-400);font-weight:500;font-family:var(--font-body);font-size:11.5px}
+.msg.you .msg-bubble{background:var(--vs-violet);color:#fff}
+.msg.you{flex-direction:row-reverse}
+.msg.you .msg-from{justify-content:flex-end}
+
+/* Empty / dividers */
+.divider{height:1px;background:var(--line);margin:14px 0}
+.muted{color:var(--ink-400);font-size:12px}
+
+/* Switch */
+.switch{position:relative;display:inline-block;width:38px;height:22px}
+.switch input{display:none}
+.slider{position:absolute;inset:0;background:var(--ink-200);border-radius:999px;transition:.2s;cursor:pointer}
+.slider::before{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;background:#fff;border-radius:50%;transition:.2s;box-shadow:var(--shadow-sm)}
+.switch input:checked + .slider{background:var(--vs-violet)}
+.switch input:checked + .slider::before{transform:translateX(16px)}
+
+/* Login-style header banner for customer */
+.welcome{
+  background:linear-gradient(120deg,#221C66 0%, #4A3CE1 60%, #6D5DF5 120%);
+  color:#fff;border-radius:var(--r-xl);padding:26px 28px;display:flex;align-items:center;gap:24px;
+  position:relative;overflow:hidden;margin-bottom:18px
+}
+.welcome::after{
+  content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%)
+}
+.welcome h1{font-size:22px;color:#fff;font-weight:700}
+.welcome .sub{color:rgba(255,255,255,.75);font-size:13.5px;margin-top:6px;max-width:560px}
+.welcome .meta{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
+.welcome .meta div{font-size:12px;color:rgba(255,255,255,.65);font-weight:500}
+.welcome .meta strong{display:block;color:#fff;font-family:var(--font-display);font-weight:700;font-size:16px;margin-top:2px;letter-spacing:-.01em}
+.welcome-cta{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:2;position:relative}
+.welcome-cta .btn{background:#fff;color:var(--vs-dark)}
+.welcome-cta .btn:hover{background:var(--vs-violet-15p)}
+
+/* Action items */
+.actions-list{display:flex;flex-direction:column;gap:8px}
+.action{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.action-ico{width:36px;height:36px;border-radius:9px;background:var(--vs-violet-15p);color:var(--vs-violet);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.action.warn .action-ico{background:var(--warn-bg);color:var(--warn)}
+.action-name{font-weight:600;color:var(--ink-900);font-size:13.5px}
+.action-meta{font-size:12px;color:var(--ink-500);margin-top:2px}
+
+/* Hide/show by role */
+[data-role-only="internal"], [data-role-only="customer"]{display:none}
+body.role-internal [data-role-only="internal"]{display:block}
+body.role-customer [data-role-only="customer"]{display:block}
+body.role-internal .role-customer-only, body.role-customer .role-internal-only{display:none!important}
+
+/* View toggle */
+.view{display:none}
+.view.on{display:block}
+
+/* Forms */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:12px;font-weight:600;color:var(--ink-700)}
+.field input,.field select,.field textarea{
+  border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13px;font-family:inherit;outline:0;background:#fff;color:var(--ink-900)
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--vs-violet);box-shadow:0 0 0 3px var(--vs-violet-15p)}
+
+/* Chip group */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;background:#fff;border:1px solid var(--line);color:var(--ink-700);cursor:pointer}
+.chip.on{background:var(--vs-violet);color:#fff;border-color:var(--vs-violet)}
+
+/* SLA timers */
+.sla{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
+.sla.ok{color:var(--ok)}
+.sla.warn{color:var(--warn)}
+.sla.bad{color:var(--danger)}
+.sla svg{width:13px;height:13px}
+
+/* Section title row */
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin:2px 0 12px}
+.sec-h h2{font-size:16px}
+.sec-h .right{display:flex;gap:8px;align-items:center}
+
+/* Filters */
+.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+
+/* Misc helpers */
+.mb-0{margin-bottom:0!important}
+.mt-12{margin-top:12px}
+.mt-16{margin-top:16px}
+.mt-20{margin-top:20px}
+.flex{display:flex;gap:10px;align-items:center}
+.flex-1{flex:1}
+.gap-8{gap:8px}
+.text-r{text-align:right}
+.nowrap{white-space:nowrap}
+.scroll-x{overflow-x:auto}
+
+/* Account detail header */
+.acct-hero{background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);padding:22px 24px;margin-bottom:16px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.acct-logo{width:60px;height:60px;border-radius:14px;background:linear-gradient(135deg,#4A3CE1,#221C66);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--font-display);font-size:22px}
+.acct-meta{flex:1;min-width:240px}
+.acct-meta h1{font-size:22px}
+.acct-meta .sub{color:var(--ink-500);font-size:13px;margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* Tooltip-style health */
+.health-ring{position:relative;width:54px;height:54px;display:inline-flex;align-items:center;justify-content:center}
+.health-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.health-ring .ring-val{position:absolute;font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--ink-900)}
+
+/* Responsive */
+@media(max-width:980px){
+  .app{grid-template-columns:1fr}
+  .sidebar{display:none}
+}
+</style>
+</head>
+<body class="role-internal">
+
+<!-- ICON DEFINITIONS -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path fill="currentColor" d="M3 6.5L11.2 21c.4.7 1.3.7 1.7 0L21 6.5c.4-.7-.1-1.5-.9-1.5h-4.6c-.4 0-.7.2-.9.6L12 12.7 9.4 5.6c-.2-.4-.5-.6-.9-.6H3.9c-.8 0-1.3.8-.9 1.5z"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 13h7V3H3v10zM14 21h7V11h-7v10zM3 21h7v-5H3v5zM14 3v5h7V3h-7z"/></symbol>
+    <symbol id="i-pipeline" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 5h6v6H4zM14 5h6v6h-6zM4 13h6v6H4zM14 13h6v6h-6z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-tasks" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M10.3 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-train" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M22 10v6M2 10l10-5 10 5-10 5z M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M22 3H2l8 9.5V19l4 2v-8.5z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-internal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M9 17h.01M15 17h.01"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21" fill="currentColor"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-trend-up" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="17 6 23 6 23 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trend-down" viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="17 18 23 18 23 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7 12.8 12.8 0 0 0 .7 2.8 2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5 12.8 12.8 0 0 0 2.8.7A2 2 0 0 1 22 16.9z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============== APP ============== -->
+<div class="app">
+
+<!-- =========== SIDEBAR =========== -->
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-mark"><svg><use href="#i-logo"/></svg></div>
+    <div>
+      <div class="brand-name">VoiceStack</div>
+      <div class="brand-sub">Base Station</div>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Workspace</div>
+    <div class="nav-item active" data-view="dashboard"><svg><use href="#i-dash"/></svg> <span>Dashboard</span></div>
+    <div class="nav-item role-internal-only" data-view="pipeline"><svg><use href="#i-pipeline"/></svg> <span>Pipeline</span> <span class="nav-badge muted">28</span></div>
+    <div class="nav-item role-internal-only" data-view="accounts"><svg><use href="#i-users"/></svg> <span>Accounts</span></div>
+    <div class="nav-item" data-view="account-detail"><svg><use href="#i-internal"/></svg> <span class="role-internal-only">Account: Bayside Family</span><span class="role-customer-only">My Onboarding</span></div>
+    <div class="nav-item" data-view="tasks"><svg><use href="#i-tasks"/></svg> <span>Tasks &amp; SLAs</span> <span class="nav-badge">7</span></div>
+    <div class="nav-item" data-view="documents"><svg><use href="#i-doc"/></svg> <span>Documents</span></div>
+    <div class="nav-item role-internal-only" data-view="escalations"><svg><use href="#i-warn"/></svg> <span>Escalations</span> <span class="nav-badge" style="background:#DC2626">3</span></div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Enablement</div>
+    <div class="nav-item" data-view="training"><svg><use href="#i-train"/></svg> <span>Training Hub</span></div>
+    <div class="nav-item" data-view="comm"><svg><use href="#i-chat"/></svg> <span>Communication</span> <span class="nav-badge muted">4</span></div>
+  </div>
+
+  <div class="geo-box role-internal-only">
+    <div class="geo-box-h">Geo Scope</div>
+    <div class="geo-pills">
+      <span class="geo-pill on">Global</span>
+      <span class="geo-pill">US</span>
+      <span class="geo-pill">UK</span>
+      <span class="geo-pill">AU</span>
+    </div>
+  </div>
+  <div class="geo-box role-customer-only" style="display:none">
+    <div class="geo-box-h">Need Help?</div>
+    <div style="font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.5">
+      Your CSM: <strong style="color:#fff">Hamna Sunil</strong><br>
+      <span style="opacity:.7">Mon–Fri · 9am–6pm PT</span>
+    </div>
+    <button class="btn btn-secondary" style="width:100%;margin-top:10px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff">
+      <svg><use href="#i-chat"/></svg> Message team
+    </button>
+  </div>
+</aside>
+
+<!-- =========== MAIN =========== -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="crumbs">
+      <span>Onboarding</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      <span class="cur" id="crumb-cur">Dashboard</span>
+    </div>
+    <div class="search">
+      <svg width="16" height="16"><use href="#i-search"/></svg>
+      <input placeholder="Search accounts, tasks, documents…"/>
+      <kbd>⌘K</kbd>
+    </div>
+    <div class="topbar-spacer"></div>
+
+    <div class="role-switch" role="tablist" aria-label="View as">
+      <button class="on" data-role="internal"><svg><use href="#i-internal"/></svg> Internal</button>
+      <button data-role="customer"><svg><use href="#i-user"/></svg> Customer</button>
+    </div>
+
+    <button class="icon-btn" title="Help"><svg><use href="#i-help"/></svg></button>
+    <button class="icon-btn" title="Notifications"><svg><use href="#i-bell"/></svg><span class="dot"></span></button>
+    <div class="avatar" title="Manu D.">MD</div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+  <!-- =========== VIEW: DASHBOARD =========== -->
+  <section class="view on" data-view="dashboard">
+
+    <!-- Customer welcome (only customer role) -->
+    <div class="welcome role-customer-only" style="display:none">
+      <div>
+        <h1>Welcome back, Dr. Reyes 👋</h1>
+        <div class="sub">Bayside Family Dental — you’re <strong>Pre-Go-Live</strong>. Your team is finalising your call routing and porting submission this week.</div>
+        <div class="meta">
+          <div>Current stage<strong>Pre-Go-Live (Stage 7 of 11)</strong></div>
+          <div>Go-Live date<strong>Jun 04, 2026</strong></div>
+          <div>Assigned team<strong>Anika S. · Marcus W. · Hamna S.</strong></div>
+          <div>Days to go-live<strong>14 days</strong></div>
+        </div>
+      </div>
+      <div class="welcome-cta">
+        <button class="btn"><svg><use href="#i-upload"/></svg> Upload pending documents</button>
+        <span style="font-size:12px;color:rgba(255,255,255,.7)">2 actions waiting for you</span>
+      </div>
+    </div>
+
+    <!-- Internal page head -->
+    <div class="page-head role-internal-only">
+      <div class="lead">
+        <h1>Implementation Dashboard</h1>
+        <div class="page-sub">28 active accounts across US, UK, AU · Week of May 18 – 24, 2026</div>
+      </div>
+      <button class="btn btn-secondary"><svg><use href="#i-filter"/></svg> Filters</button>
+      <button class="btn btn-secondary"><svg><use href="#i-download"/></svg> Export</button>
+      <button class="btn btn-primary"><svg><use href="#i-add"/></svg> New onboarding</button>
+    </div>
+
+    <!-- KPI Row (internal) -->
+    <div class="kpi-grid role-internal-only">
+      <div class="kpi accent">
+        <div class="kpi-label" style="color:rgba(255,255,255,.7)">Monthly go-lives</div>
+        <div class="kpi-val">22 / 28</div>
+        <span class="kpi-delta up"><svg><use href="#i-trend-up"/></svg> +18% vs Apr</span>
+        <canvas class="kpi-spark" id="spark1"></canvas>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">ARR Activated (MTD)</div>
+        <div class="kpi-val">$486K</div>
+        <span class="kpi-delta up"><svg><use href="#i-trend-up"/></svg> +12%</span>
+        <canvas class="kpi-spark" id="spark2"></canvas>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">SLA Adherence</div>
+        <div class="kpi-val">96.4%</div>
+        <span class="kpi-delta up"><svg><use href="#i-trend-up"/></svg> +1.2 pts</span>
+        <canvas class="kpi-spark" id="spark3"></canvas>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Avg TAT (days)</div>
+        <div class="kpi-val">11.4</div>
+        <span class="kpi-delta down"><svg><use href="#i-trend-down"/></svg> -1.6 days</span>
+        <canvas class="kpi-spark" id="spark4"></canvas>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Open Escalations</div>
+        <div class="kpi-val">3</div>
+        <span class="kpi-delta flat">No change</span>
+        <canvas class="kpi-spark" id="spark5"></canvas>
+      </div>
+    </div>
+
+    <!-- Customer KPIs -->
+    <div class="kpi-grid role-customer-only" style="display:none">
+      <div class="kpi accent">
+        <div class="kpi-label" style="color:rgba(255,255,255,.7)">Onboarding progress</div>
+        <div class="kpi-val">62%</div>
+        <span class="kpi-delta up"><svg><use href="#i-trend-up"/></svg> On track</span>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Documents complete</div>
+        <div class="kpi-val">7 / 9</div>
+        <span class="kpi-delta flat">2 pending you</span>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Training completion</div>
+        <div class="kpi-val">14 / 22</div>
+        <span class="kpi-delta up"><svg><use href="#i-trend-up"/></svg> 64% users</span>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Days to Go-Live</div>
+        <div class="kpi-val">14</div>
+        <span class="kpi-delta flat">Jun 04, 2026</span>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Open support tickets</div>
+        <div class="kpi-val">1</div>
+        <span class="kpi-delta flat">Avg response 2h</span>
+      </div>
+    </div>
+
+    <!-- Pipeline stages (internal) -->
+    <div class="card role-internal-only" style="margin-bottom:18px">
+      <div class="card-h">
+        <div>
+          <h2>Pipeline Stages</h2>
+          <div class="h-sub">Account distribution across the 11-stage onboarding flow</div>
+        </div>
+        <button class="btn btn-ghost">Open Pipeline →</button>
+      </div>
+      <div class="card-body">
+        <div class="stages" id="stages-row"></div>
+      </div>
+    </div>
+
+    <!-- Two-column: Pipeline trend + Geo -->
+    <div class="row row-2 role-internal-only" style="margin-bottom:18px">
+      <div class="card">
+        <div class="card-h">
+          <div><h2>Go-Live Forecast vs Actual</h2><div class="h-sub">Last 6 weeks · activated vs forecast</div></div>
+          <div class="chips"><span class="chip on">6W</span><span class="chip">QTD</span><span class="chip">YTD</span></div>
+        </div>
+        <div class="card-body" style="height:240px"><canvas id="trendChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-h">
+          <div><h2>Geo Distribution</h2><div class="h-sub">Active accounts by region</div></div>
+        </div>
+        <div class="card-body" style="height:240px"><canvas id="geoChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Two-column: My accounts + SLA risks (internal) -->
+    <div class="row row-2 role-internal-only">
+      <div class="card">
+        <div class="card-h">
+          <div><h2>My Active Accounts</h2><div class="h-sub">8 accounts assigned to you</div></div>
+          <button class="btn btn-ghost">View all →</button>
+        </div>
+        <div class="card-body card-pad-0 scroll-x">
+          <table class="tbl" id="accountsTable"></table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h">
+          <div><h2>SLA Risks &amp; Blockers</h2><div class="h-sub">Auto-flagged · ranked by aging</div></div>
+        </div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:10px" id="slaList"></div>
+      </div>
+    </div>
+
+    <!-- Customer dashboard content -->
+    <div class="role-customer-only" style="display:none">
+
+      <!-- Milestones -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-h"><div><h2>Your Onboarding Journey</h2><div class="h-sub">From kickoff to handoff · 11 stages</div></div></div>
+        <div class="card-body card-pad-0" style="padding:14px 18px 18px">
+          <div class="milestones" id="msRow"></div>
+        </div>
+      </div>
+
+      <div class="row row-12">
+        <div class="card">
+          <div class="card-h"><div><h2>Pending from you</h2><div class="h-sub">Action items waiting on your team</div></div></div>
+          <div class="card-body">
+            <div class="actions-list">
+              <div class="action warn">
+                <div class="action-ico"><svg><use href="#i-doc"/></svg></div>
+                <div class="flex-1">
+                  <div class="action-name">Sign &amp; upload Letter of Authorization (LOA)</div>
+                  <div class="action-meta">Required for porting · Due in 3 days</div>
+                </div>
+                <button class="btn btn-primary"><svg><use href="#i-upload"/></svg> Upload</button>
+              </div>
+              <div class="action">
+                <div class="action-ico"><svg><use href="#i-doc"/></svg></div>
+                <div class="flex-1">
+                  <div class="action-name">Provide Customer Service Record (CSR)</div>
+                  <div class="action-meta">From your current provider · Due May 27</div>
+                </div>
+                <button class="btn btn-secondary">Upload</button>
+              </div>
+              <div class="action">
+                <div class="action-ico"><svg><use href="#i-train"/></svg></div>
+                <div class="flex-1">
+                  <div class="action-name">Complete Front Desk training (8 users left)</div>
+                  <div class="action-meta">Average 22 min · Required before go-live</div>
+                </div>
+                <button class="btn btn-secondary">Continue</button>
+              </div>
+              <div class="action">
+                <div class="action-ico"><svg><use href="#i-check"/></svg></div>
+                <div class="flex-1">
+                  <div class="action-name">Approve call flow design v2</div>
+                  <div class="action-meta">Routing for main number · review by May 28</div>
+                </div>
+                <button class="btn btn-secondary">Review</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><div><h2>Your team</h2><div class="h-sub">Reach out anytime</div></div></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:14px">
+            <div class="flex" style="gap:12px">
+              <div class="avatar-sm" style="width:38px;height:38px;font-size:13px">AS</div>
+              <div class="flex-1">
+                <div style="font-weight:600">Anika Sharma</div>
+                <div class="muted">Implementation Lead</div>
+              </div>
+              <button class="icon-btn"><svg><use href="#i-chat"/></svg></button>
+            </div>
+            <div class="flex" style="gap:12px">
+              <div class="avatar-sm" style="width:38px;height:38px;font-size:13px;background:#FEF2E0;color:#D97706">MW</div>
+              <div class="flex-1">
+                <div style="font-weight:600">Marcus Whitfield</div>
+                <div class="muted">Porting Specialist</div>
+              </div>
+              <button class="icon-btn"><svg><use href="#i-chat"/></svg></button>
+            </div>
+            <div class="flex" style="gap:12px">
+              <div class="avatar-sm" style="width:38px;height:38px;font-size:13px;background:#E5F7EE;color:#16A36B">HS</div>
+              <div class="flex-1">
+                <div style="font-weight:600">Hamna Sunil</div>
+                <div class="muted">Customer Success Manager</div>
+              </div>
+              <button class="icon-btn"><svg><use href="#i-chat"/></svg></button>
+            </div>
+            <div class="divider"></div>
+            <div>
+              <div style="font-size:12px;color:var(--ink-500);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Upcoming meetings</div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div class="flex"><div class="action-ico" style="width:30px;height:30px"><svg><use href="#i-clock"/></svg></div><div><div style="font-weight:600;font-size:13px">Pre-Go-Live Readiness</div><div class="muted">May 28 · 11:00 AM PT · Anika S.</div></div></div>
+                <div class="flex"><div class="action-ico" style="width:30px;height:30px"><svg><use href="#i-clock"/></svg></div><div><div style="font-weight:600;font-size:13px">Training Q&amp;A — Front Desk</div><div class="muted">May 30 · 2:00 PM PT · Hamna S.</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========== VIEW: PIPELINE (Kanban) =========== -->
+  <section class="view" data-view="pipeline">
+    <div class="page-head">
+      <div class="lead">
+        <h1>Onboarding Pipeline</h1>
+        <div class="page-sub">Drag accounts across stages · 11 stages from Intake to Day-20 Handoff</div>
+      </div>
+      <div class="chips">
+        <span class="chip on">All</span><span class="chip">My accounts</span><span class="chip">At risk</span><span class="chip">US</span><span class="chip">UK</span><span class="chip">AU</span>
+      </div>
+      <button class="btn btn-secondary"><svg><use href="#i-filter"/></svg> More filters</button>
+    </div>
+    <div class="kanban" id="kanban"></div>
+  </section>
+
+  <!-- =========== VIEW: ACCOUNTS LIST =========== -->
+  <section class="view" data-view="accounts">
+    <div class="page-head">
+      <div class="lead">
+        <h1>Accounts</h1>
+        <div class="page-sub">All onboarding accounts · 28 active · 7 paused · 142 completed YTD</div>
+      </div>
+      <button class="btn btn-secondary"><svg><use href="#i-filter"/></svg> Filters</button>
+      <button class="btn btn-secondary"><svg><use href="#i-download"/></svg> Export CSV</button>
+      <button class="btn btn-primary"><svg><use href="#i-add"/></svg> New onboarding</button>
+    </div>
+    <div class="filters">
+      <span class="chip on">Active</span><span class="chip">Paused</span><span class="chip">Completed</span>
+      <span style="width:1px;height:20px;background:var(--line);margin:0 6px"></span>
+      <span class="chip">US</span><span class="chip">UK</span><span class="chip">AU</span>
+      <span style="width:1px;height:20px;background:var(--line);margin:0 6px"></span>
+      <span class="chip">Owner: Anika S.</span><span class="chip">Stage: Porting</span><span class="chip">SLA risk</span>
+    </div>
+    <div class="card card-pad-0 scroll-x">
+      <table class="tbl" id="accountsFull"></table>
+    </div>
+  </section>
+
+  <!-- =========== VIEW: ACCOUNT DETAIL =========== -->
+  <section class="view" data-view="account-detail">
+    <div class="acct-hero">
+      <div class="acct-logo">BF</div>
+      <div class="acct-meta">
+        <h1>Bayside Family Dental</h1>
+        <div class="sub">
+          <span class="pill pill-violet"><span class="dot"></span> Pre-Go-Live · Stage 7 of 11</span>
+          <span>3 locations · 22 users</span>
+          <span>US · CA</span>
+          <span>ARR <strong style="color:var(--ink-900)">$28,400</strong></span>
+          <span>Go-Live <strong style="color:var(--ink-900)">Jun 04, 2026</strong></span>
+        </div>
+      </div>
+      <div class="flex" style="gap:14px">
+        <div class="health-ring">
+          <svg viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#EEF0F7" stroke-width="4"/>
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#16A36B" stroke-width="4" stroke-linecap="round" stroke-dasharray="84 100"/>
+          </svg>
+          <div class="ring-val">84</div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--ink-400);text-transform:uppercase;letter-spacing:.06em;font-weight:600">Health</div>
+          <div style="font-weight:700;font-size:14px;color:var(--ok)">Healthy</div>
+        </div>
+      </div>
+      <button class="btn btn-secondary"><svg><use href="#i-chat"/></svg> Message customer</button>
+      <button class="btn btn-primary"><svg><use href="#i-check"/></svg> Mark Go-Live ready</button>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-body" style="padding:14px 18px">
+        <div class="milestones" id="msRowAcct"></div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab on" data-tab="overview">Overview</div>
+      <div class="tab" data-tab="impl">Implementation</div>
+      <div class="tab" data-tab="porting">Porting</div>
+      <div class="tab" data-tab="docs">Documents</div>
+      <div class="tab" data-tab="tasks">Tasks</div>
+      <div class="tab" data-tab="training">Training</div>
+      <div class="tab" data-tab="comm">Communication</div>
+      <div class="tab" data-tab="timeline">Timeline</div>
+    </div>
+
+    <!-- TAB: Overview -->
+    <div class="tabpane" data-tab="overview">
+      <div class="row row-2">
+        <div class="card">
+          <div class="card-h"><div><h2>Account Snapshot</h2><div class="h-sub">Practice details &amp; key dates</div></div></div>
+          <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:14px 24px">
+            <div><div class="muted">Practice</div><div style="font-weight:600">Bayside Family Dental</div></div>
+            <div><div class="muted">Locations</div><div style="font-weight:600">3 (CA · 2 in San Diego, 1 in Carlsbad)</div></div>
+            <div><div class="muted">Users to onboard</div><div style="font-weight:600">22 users · 4 admin · 18 staff</div></div>
+            <div><div class="muted">Existing provider</div><div style="font-weight:600">RingCentral (porting 14 DIDs)</div></div>
+            <div><div class="muted">Contract signed</div><div style="font-weight:600">Apr 28, 2026</div></div>
+            <div><div class="muted">Kickoff</div><div style="font-weight:600">May 02, 2026</div></div>
+            <div><div class="muted">Target Go-Live</div><div style="font-weight:600">Jun 04, 2026</div></div>
+            <div><div class="muted">ARR</div><div style="font-weight:600">$28,400</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div><h2>Risks &amp; Watchouts</h2><div class="h-sub">Auto-flagged signals</div></div></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:10px">
+            <div class="action">
+              <div class="action-ico" style="background:var(--warn-bg);color:var(--warn)"><svg><use href="#i-warn"/></svg></div>
+              <div class="flex-1">
+                <div class="action-name">CSR not yet received from RingCentral</div>
+                <div class="action-meta">Could delay port submission · Owner: Marcus W.</div>
+              </div>
+              <span class="pill pill-warn"><span class="dot"></span> SLA risk · 2d</span>
+            </div>
+            <div class="action">
+              <div class="action-ico" style="background:var(--info-bg);color:var(--info)"><svg><use href="#i-globe"/></svg></div>
+              <div class="flex-1">
+                <div class="action-name">Network: VLAN configuration pending at Carlsbad</div>
+                <div class="action-meta">IT vendor scheduled May 26 · low risk</div>
+              </div>
+              <span class="pill pill-info"><span class="dot"></span> Monitoring</span>
+            </div>
+            <div class="action">
+              <div class="action-ico"><svg><use href="#i-train"/></svg></div>
+              <div class="flex-1">
+                <div class="action-name">Training completion at 64% · 8 users left</div>
+                <div class="action-meta">Hamna sending reminder + Q&amp;A session May 30</div>
+              </div>
+              <span class="pill pill-violet"><span class="dot"></span> On plan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row row-3 mt-16">
+        <div class="card">
+          <div class="card-h"><div><h2>Devices</h2><div class="h-sub">Provisioning status</div></div></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:8px">
+            <div class="flex"><span class="pill pill-ok"><span class="dot"></span> Shipped</span><span class="flex-1">18 × Yealink T54W</span><span class="muted">Tracked</span></div>
+            <div class="flex"><span class="pill pill-warn"><span class="dot"></span> Processing</span><span class="flex-1">4 × Polycom CCX 400</span><span class="muted">ETA May 27</span></div>
+            <div class="flex"><span class="pill pill-violet"><span class="dot"></span> Configured</span><span class="flex-1">15 of 22 provisioned</span><span class="muted">MAC verified</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div><h2>Porting</h2><div class="h-sub">14 DIDs from RingCentral</div></div></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:8px">
+            <div class="flex"><span class="pill pill-info"><span class="dot"></span> LOA signed</span><span class="muted">May 05</span></div>
+            <div class="flex"><span class="pill pill-warn"><span class="dot"></span> Awaiting CSR</span><span class="muted">Ageing 2d</span></div>
+            <div class="flex"><span class="pill pill-muted"><span class="dot"></span> Submission</span><span class="muted">Target May 27</span></div>
+            <div class="flex"><span class="pill pill-muted"><span class="dot"></span> FOC date</span><span class="muted">Pending</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div><h2>Call Flow</h2><div class="h-sub">Routing design</div></div></div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:8px">
+            <div class="flex"><svg width="14" height="14" style="color:var(--vs-violet)"><use href="#i-phone"/></svg> Main IVR · 5 menu options</div>
+            <div class="flex"><svg width="14" height="14" style="color:var(--vs-violet)"><use href="#i-clock"/></svg> Business hours · 8am–6pm M-F</div>
+            <div class="flex"><svg width="14" height="14" style="color:var(--vs-violet)"><use href="#i-shield"/></svg> Holiday + after-hours flow</div>
+            <div class="flex"><span class="pill pill-warn"><span class="dot"></span> Awaiting customer approval (v2)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Implementation -->
+    <div class="tabpane" data-tab="impl" style="display:none">
+      <div class="card">
+        <div class="card-h"><div><h2>Implementation Checklist</h2><div class="h-sub">Handbook SOP · 6 sections</div></div></div>
+        <div class="card-body" id="checklist"></div>
+      </div>
+    </div>
+
+    <!-- TAB: Porting -->
+    <div class="tabpane" data-tab="porting" style="display:none">
+      <div class="card">
+        <div class="card-h"><div><h2>Porting Timeline</h2><div class="h-sub">RingCentral → VoiceStack · 14 DIDs</div></div></div>
+        <div class="card-body">
+          <div class="timeline">
+            <div class="tl-item"><div class="tl-dot done"></div><div class="tl-title">LOA submitted by customer</div><div class="tl-meta">May 05, 2026 · 2:14 PM · Auto-verified</div></div>
+            <div class="tl-item"><div class="tl-dot done"></div><div class="tl-title">Internal validation complete</div><div class="tl-meta">May 06, 2026 · Marcus W.</div></div>
+            <div class="tl-item"><div class="tl-dot warn"></div><div class="tl-title">CSR requested from losing carrier</div><div class="tl-meta">Requested May 10 · 2 days overdue · escalation triggered</div></div>
+            <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">Port submission to carrier</div><div class="tl-meta">Target May 27</div></div>
+            <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">FOC date received</div><div class="tl-meta">Estimated May 30</div></div>
+            <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">Port completion</div><div class="tl-meta">Estimated Jun 04 (matches go-live)</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Documents -->
+    <div class="tabpane" data-tab="docs" style="display:none">
+      <div class="card">
+        <div class="card-h">
+          <div><h2>Documents</h2><div class="h-sub">9 documents · 7 approved · 2 pending</div></div>
+          <button class="btn btn-primary"><svg><use href="#i-upload"/></svg> Upload</button>
+        </div>
+        <div class="card-body">
+          <div class="doc-grid" id="docList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Tasks -->
+    <div class="tabpane" data-tab="tasks" style="display:none">
+      <div class="card">
+        <div class="card-h"><div><h2>Open Tasks</h2><div class="h-sub">7 open · 3 SLA risks</div></div></div>
+        <div class="card-body card-pad-0 scroll-x">
+          <table class="tbl" id="taskTableAcct"></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Training -->
+    <div class="tabpane" data-tab="training" style="display:none">
+      <div class="card">
+        <div class="card-h"><div><h2>Training Progress</h2><div class="h-sub">22 users · 14 completed · 8 in progress</div></div></div>
+        <div class="card-body">
+          <div class="train-grid" id="trainGridAcct"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Communication -->
+    <div class="tabpane" data-tab="comm" style="display:none">
+      <div class="card">
+        <div class="card-h"><div><h2>Communication Center</h2><div class="h-sub">Centralised messages, notes, meeting summaries</div></div></div>
+        <div class="card-body">
+          <div class="thread" id="commThreadAcct"></div>
+          <div class="divider"></div>
+          <div class="flex" style="gap:8px">
+            <input class="field" style="flex:1;margin:0" placeholder="Reply to thread…"/>
+            <button class="btn btn-primary">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Timeline -->
+    <div class="tabpane" data-tab="timeline" style="display:none">
+      <div class="card">
+        <div class="card-h"><div><h2>Unified Customer Timeline</h2><div class="h-sub">From sales handoff through onboarding</div></div></div>
+        <div class="card-body">
+          <div class="timeline" id="acctTimeline"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========== VIEW: TASKS & SLAs =========== -->
+  <section class="view" data-view="tasks">
+    <div class="page-head">
+      <div class="lead"><h1>Tasks &amp; SLAs</h1><div class="page-sub">Cross-account task board · 7 open · 3 SLA risks · 12 due this week</div></div>
+      <div class="chips"><span class="chip on">My tasks</span><span class="chip">Team</span><span class="chip">All</span></div>
+      <button class="btn btn-secondary"><svg><use href="#i-filter"/></svg> Filter</button>
+      <button class="btn btn-primary"><svg><use href="#i-add"/></svg> New task</button>
+    </div>
+
+    <div class="row row-12">
+      <div class="card">
+        <div class="card-h"><div><h2>Tasks</h2><div class="h-sub">Sorted by SLA aging</div></div></div>
+        <div class="card-body card-pad-0 scroll-x">
+          <table class="tbl" id="taskTable"></table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h2>SLA Monitor</h2><div class="h-sub">Live timers</div></div></div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:10px" id="slaMonitor"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========== VIEW: DOCUMENTS =========== -->
+  <section class="view" data-view="documents">
+    <div class="page-head">
+      <div class="lead"><h1>Documents</h1><div class="page-sub">Centralised repository · 184 documents · LOA, CSR, contracts, network, training</div></div>
+      <div class="chips role-internal-only"><span class="chip on">All</span><span class="chip">LOA</span><span class="chip">CSR</span><span class="chip">Contracts</span><span class="chip">Network</span><span class="chip">Compliance</span></div>
+      <button class="btn btn-primary"><svg><use href="#i-upload"/></svg> Upload</button>
+    </div>
+    <div class="row row-12">
+      <div class="card">
+        <div class="card-h">
+          <div><h2 class="role-internal-only">All Documents</h2><h2 class="role-customer-only" style="display:none">Your Documents</h2><div class="h-sub">Status pills indicate review state</div></div>
+        </div>
+        <div class="card-body">
+          <div class="doc-grid" id="docGlobal"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h2>Expiring &amp; Pending</h2><div class="h-sub">Smart reminders</div></div></div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:10px">
+          <div class="action warn">
+            <div class="action-ico" style="background:var(--warn-bg);color:var(--warn)"><svg><use href="#i-clock"/></svg></div>
+            <div class="flex-1"><div class="action-name">3 CSRs pending from carriers</div><div class="action-meta">Bayside Family · Pacific Dental · Cooper Group</div></div>
+          </div>
+          <div class="action">
+            <div class="action-ico"><svg><use href="#i-doc"/></svg></div>
+            <div class="flex-1"><div class="action-name">Network diagrams missing</div><div class="action-meta">5 accounts in Pre-Go-Live</div></div>
+          </div>
+          <div class="action">
+            <div class="action-ico"><svg><use href="#i-shield"/></svg></div>
+            <div class="flex-1"><div class="action-name">HIPAA BAAs expiring soon</div><div class="action-meta">2 accounts within 30 days</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========== VIEW: ESCALATIONS (internal only) =========== -->
+  <section class="view" data-view="escalations">
+    <div class="page-head">
+      <div class="lead"><h1>Escalations</h1><div class="page-sub">3 open · 1 P0 · 2 P1 · auto-routed to leadership when aged &gt; 24h</div></div>
+      <button class="btn btn-secondary"><svg><use href="#i-filter"/></svg> Filter</button>
+      <button class="btn btn-primary"><svg><use href="#i-add"/></svg> Trigger escalation</button>
+    </div>
+    <div class="card card-pad-0 scroll-x">
+      <table class="tbl" id="escTable"></table>
+    </div>
+  </section>
+
+  <!-- =========== VIEW: TRAINING =========== -->
+  <section class="view" data-view="training">
+    <div class="page-head">
+      <div class="lead"><h1>Training Hub</h1><div class="page-sub">Videos, certifications, walkthroughs · track completion across users</div></div>
+      <div class="chips"><span class="chip on">All</span><span class="chip">Front Desk</span><span class="chip">Admin</span><span class="chip">AI Usage</span><span class="chip">Mobile App</span><span class="chip">Call Handling</span></div>
+    </div>
+    <div class="row row-12 mb-0" style="margin-bottom:18px">
+      <div class="card">
+        <div class="card-h"><div><h2>Featured Path</h2><div class="h-sub">Recommended for new users</div></div></div>
+        <div class="card-body"><div class="train-grid" id="trainFeatured"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h2>Your progress</h2><div class="h-sub">14 of 22 modules complete</div></div></div>
+        <div class="card-body">
+          <div style="font-family:var(--font-display);font-size:42px;font-weight:700;color:var(--vs-violet);line-height:1">64%</div>
+          <div class="muted" style="margin-bottom:14px">Keep going — 8 modules to go-live</div>
+          <div class="progress" style="margin-bottom:14px"><div class="progress-bar" style="width:100%;height:8px"><span style="width:64%"></span></div></div>
+          <div class="divider"></div>
+          <div style="font-size:12px;color:var(--ink-500);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Earned</div>
+          <div class="chips"><span class="chip on">Front Desk · L1</span><span class="chip on">Admin Basics</span><span class="chip on">Mobile App</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sec-h"><h2>All Modules</h2><div class="muted">22 modules · 4 hours total</div></div>
+    <div class="train-grid" id="trainAll"></div>
+  </section>
+
+  <!-- =========== VIEW: COMMUNICATION =========== -->
+  <section class="view" data-view="comm">
+    <div class="page-head">
+      <div class="lead"><h1>Communication Center</h1><div class="page-sub">Messages, announcements, meeting notes · synced with email &amp; Slack</div></div>
+      <button class="btn btn-secondary"><svg><use href="#i-filter"/></svg> Filter</button>
+      <button class="btn btn-primary"><svg><use href="#i-add"/></svg> New message</button>
+    </div>
+    <div class="row" style="grid-template-columns:300px 1fr;gap:14px">
+      <div class="card card-pad-0">
+        <div class="card-body" style="padding:10px">
+          <div class="field" style="margin:0 0 10px"><input placeholder="Search threads…"/></div>
+          <div id="threads"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h">
+          <div>
+            <h2>Bayside Family Dental</h2>
+            <div class="h-sub">Anika S. · Marcus W. · Dr. Reyes · Hamna S.</div>
+          </div>
+          <span class="pill pill-violet"><span class="dot"></span> Active onboarding</span>
+        </div>
+        <div class="card-body">
+          <div class="thread" id="commThreadMain"></div>
+          <div class="divider"></div>
+          <div class="flex" style="gap:8px">
+            <input class="field" style="flex:1;margin:0" placeholder="Type a message…"/>
+            <button class="btn btn-secondary">📎</button>
+            <button class="btn btn-primary">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+/* ============================================================
+   Mock Data
+   ============================================================ */
+const STAGES = [
+  {key:'intake',  name:'Awaiting Intake',     count:3, fill:42, dot:'#A49DF0'},
+  {key:'kickoff', name:'Kickoff Scheduled',   count:2, fill:55, dot:'#A49DF0'},
+  {key:'docs',    name:'Documentation',       count:4, fill:38, dot:'#A49DF0'},
+  {key:'port',    name:'Porting Submitted',   count:5, fill:62, dot:'#D97706'},
+  {key:'cfg',     name:'Workflow Config',     count:3, fill:71, dot:'#4A3CE1'},
+  {key:'train',   name:'Training Scheduled',  count:3, fill:84, dot:'#4A3CE1'},
+  {key:'pregl',   name:'Pre-Go-Live',         count:4, fill:88, dot:'#4A3CE1'},
+  {key:'golive',  name:'Go-Live',             count:2, fill:95, dot:'#16A36B'},
+  {key:'d3',      name:'Day 3 Review',        count:1, fill:96, dot:'#16A36B'},
+  {key:'d7',      name:'Day 7 Review',        count:1, fill:98, dot:'#16A36B'},
+  {key:'d20',     name:'Day 20 Handoff',      count:0, fill:100,dot:'#16A36B'},
+];
+
+const ACCOUNTS = [
+  {id:1, name:'Bayside Family Dental',     geo:'US', stage:'Pre-Go-Live', stageIdx:6, owner:'AS', team:['AS','MW','HS'], progress:62, sla:'warn', go:'Jun 04', arr:'$28,400', users:22, risk:'CSR pending'},
+  {id:2, name:'Coastal Veterinary Group',  geo:'US', stage:'Porting',     stageIdx:3, owner:'AS', team:['AS','MW'],      progress:48, sla:'ok',   go:'Jun 11', arr:'$36,200', users:34, risk:'On track'},
+  {id:3, name:'Pacific Dental Care',       geo:'US', stage:'Training',    stageIdx:5, owner:'AS', team:['AS','HS'],      progress:74, sla:'ok',   go:'Jun 02', arr:'$22,800', users:18, risk:'On track'},
+  {id:4, name:'Highbury Health Centre',    geo:'UK', stage:'Go-Live',     stageIdx:7, owner:'JP', team:['JP','MW'],      progress:96, sla:'ok',   go:'May 23', arr:'£24,000', users:14, risk:'Go-live tomorrow'},
+  {id:5, name:'Sydney Smile Studios',      geo:'AU', stage:'Documentation', stageIdx:2,owner:'KO', team:['KO'],          progress:28, sla:'ok',   go:'Jun 18', arr:'A$32,000',users:12, risk:'On track'},
+  {id:6, name:'Riverside Pediatrics',      geo:'US', stage:'Pre-Go-Live', stageIdx:6, owner:'AS', team:['AS','MW','HS'], progress:81, sla:'bad',  go:'May 30', arr:'$41,000', users:28, risk:'Network gap'},
+  {id:7, name:'Cooper Family Practice',    geo:'US', stage:'Porting',     stageIdx:3, owner:'AS', team:['AS','MW'],      progress:52, sla:'warn', go:'Jun 14', arr:'$19,600', users:11, risk:'CSR pending'},
+  {id:8, name:'Manchester Vision Clinic',  geo:'UK', stage:'Workflow Config', stageIdx:4, owner:'JP', team:['JP','MW'],  progress:64, sla:'ok',   go:'Jun 09', arr:'£18,500', users:9,  risk:'On track'},
+];
+
+const TASKS = [
+  {id:'T-2041', name:'Follow up on CSR — RingCentral', account:'Bayside Family Dental', owner:'MW', sla:'12h overdue', slaCls:'bad', due:'May 22', stage:'Porting'},
+  {id:'T-2058', name:'VLAN config validation — Carlsbad', account:'Bayside Family Dental', owner:'AS', sla:'Due in 2d', slaCls:'ok', due:'May 26', stage:'Pre-Go-Live'},
+  {id:'T-2042', name:'Network audit — main location', account:'Coastal Veterinary', owner:'AS', sla:'Due in 1d', slaCls:'warn', due:'May 23', stage:'Porting'},
+  {id:'T-2031', name:'Customer training Q&A scheduling', account:'Pacific Dental Care', owner:'HS', sla:'Due in 4d', slaCls:'ok', due:'May 28', stage:'Training'},
+  {id:'T-2060', name:'Pre-Go-Live readiness review', account:'Riverside Pediatrics', owner:'AS', sla:'6h overdue', slaCls:'bad', due:'May 21', stage:'Pre-Go-Live'},
+  {id:'T-2061', name:'Approve call flow v2 with customer', account:'Bayside Family Dental', owner:'AS', sla:'Due in 3d', slaCls:'ok', due:'May 27', stage:'Pre-Go-Live'},
+  {id:'T-2063', name:'Device shipment confirmation', account:'Sydney Smile Studios', owner:'KO', sla:'Due in 5d', slaCls:'ok', due:'May 29', stage:'Documentation'},
+];
+
+const ESCALATIONS = [
+  {id:'E-307', priority:'P0', account:'Riverside Pediatrics',  reason:'Network gap discovered <24h before go-live', owner:'AS', age:'4h', status:'War room'},
+  {id:'E-298', priority:'P1', account:'Bayside Family Dental', reason:'CSR delay from losing carrier (RingCentral)',  owner:'MW', age:'2d', status:'Carrier escalation'},
+  {id:'E-294', priority:'P1', account:'Cooper Family Practice',reason:'Missing IT contact · network audit blocked',   owner:'AS', age:'3d', status:'Customer follow-up'},
+];
+
+const DOCS = [
+  {name:'Master Service Agreement.pdf', meta:'Contract · v3.2 · Apr 28', status:'ok', label:'Approved'},
+  {name:'LOA — Bayside.pdf', meta:'Porting · signed May 05', status:'ok', label:'Signed'},
+  {name:'CSR (Customer Service Record)', meta:'Awaiting from RingCentral', status:'warn', label:'Pending carrier'},
+  {name:'Network Diagram — Carlsbad.pdf', meta:'Customer upload · pending IT', status:'warn', label:'In review'},
+  {name:'Device Inventory.xlsx', meta:'22 endpoints · MAC verified', status:'ok', label:'Approved'},
+  {name:'HIPAA BAA.pdf', meta:'Compliance · executed May 02', status:'ok', label:'Executed'},
+  {name:'Call Flow Design v2.pdf', meta:'Internal · sent to customer', status:'info', label:'Awaiting approval'},
+  {name:'Training Roster.xlsx', meta:'22 users · 4 admin · 18 staff', status:'ok', label:'Approved'},
+  {name:'Go-Live Readiness Checklist', meta:'Auto-generated · 14/22 complete', status:'info', label:'In progress'},
+];
+
+const TRAININGS = [
+  {title:'Front Desk · Call Handling Basics', meta:'L1 · 18 min · 4 lessons', done:true},
+  {title:'Admin Console Walkthrough',         meta:'L1 · 24 min · 6 lessons', done:true},
+  {title:'Mobile App for Providers',          meta:'L1 · 12 min · 3 lessons', done:true},
+  {title:'AI Receptionist Setup',             meta:'L2 · 28 min · 5 lessons', done:false},
+  {title:'Reporting & Analytics',             meta:'L2 · 22 min · 4 lessons', done:false},
+  {title:'Voicemail & Messaging',             meta:'L1 · 16 min · 3 lessons', done:false},
+  {title:'Holiday & After-Hours Flows',       meta:'L2 · 14 min · 2 lessons', done:false},
+  {title:'Integrations: PMS Sync',            meta:'L3 · 30 min · 6 lessons', done:false},
+  {title:'Security & HIPAA Compliance',       meta:'L2 · 18 min · 3 lessons', done:false},
+];
+
+const TIMELINE = [
+  {title:'Contract signed', meta:'Apr 28, 2026 · Sales handoff complete', done:true},
+  {title:'Sales → Onboarding handoff', meta:'Apr 30, 2026 · Anika S. assigned', done:true},
+  {title:'Kickoff call', meta:'May 02, 2026 · 4 stakeholders attended', done:true},
+  {title:'LOA submitted', meta:'May 05, 2026 · Customer upload', done:true},
+  {title:'Devices shipped', meta:'May 12, 2026 · 18 units en route', done:true},
+  {title:'Network audit', meta:'May 16, 2026 · 1 issue flagged (Carlsbad VLAN)', done:true},
+  {title:'CSR follow-up escalated', meta:'May 20, 2026 · E-298 triggered', done:true, warn:true},
+  {title:'Port submission', meta:'Target May 27, 2026', done:false},
+  {title:'Pre-Go-Live readiness', meta:'May 28, 2026 · Anika S.', done:false},
+  {title:'Go-Live', meta:'Target Jun 04, 2026', done:false},
+  {title:'Day 3 review', meta:'Jun 07, 2026', done:false},
+  {title:'Day 7 review', meta:'Jun 11, 2026', done:false},
+  {title:'Day 20 handoff to CSM', meta:'Jun 24, 2026 · Hamna S.', done:false},
+];
+
+const COMMS = [
+  {from:'Anika Sharma', initials:'AS', when:'2h ago', text:'Hi Dr. Reyes — quick check-in: we’re escalating the CSR delay with RingCentral. We have a backup path ready if it slips past Wed. Your call flow v2 is also ready for your review (link in Documents). Thanks!'},
+  {from:'Dr. Reyes (Customer)', initials:'RR', when:'1h ago', text:'Thanks Anika. Looking at the call flow now. One question: can after-hours go straight to voicemail without the IVR menu?', you:false},
+  {from:'You', initials:'MD', when:'45m ago', text:'Looped Marcus in. Yes — we can configure after-hours to skip IVR. I’ll update the flow and resend for approval today.', you:true},
+  {from:'Marcus Whitfield', initials:'MW', when:'30m ago', text:'Updated v2.1 — uploaded to Documents. Dr. Reyes, please review at your convenience.'},
+];
+
+const THREADS = [
+  {name:'Bayside Family Dental', last:'Anika · CSR escalated to RingCentral', when:'2h', active:true, unread:0},
+  {name:'Coastal Veterinary Group', last:'Marcus · Port submission tracking', when:'5h', active:false, unread:2},
+  {name:'Pacific Dental Care', last:'Hamna · Training Q&A scheduled', when:'1d', active:false, unread:0},
+  {name:'Riverside Pediatrics', last:'⚠ Network gap escalation', when:'4h', active:false, unread:1},
+  {name:'Sydney Smile Studios', last:'Kira · Welcome kit shipped', when:'2d', active:false, unread:0},
+  {name:'Highbury Health Centre', last:'Anika · Go-live confirmed for tomorrow', when:'1d', active:false, unread:0},
+];
+
+const CHECKLIST = [
+  {section:'Kickoff', items:[
+    {label:'Schedule kickoff call with all stakeholders', done:true},
+    {label:'Confirm SOW, scope, locations, user counts', done:true},
+    {label:'Establish primary customer contact', done:true},
+  ]},
+  {section:'Network Verification', items:[
+    {label:'Bandwidth assessment per location', done:true},
+    {label:'VLAN configuration (Carlsbad)', done:false},
+    {label:'Firewall whitelisting confirmed', done:true},
+  ]},
+  {section:'Device Readiness', items:[
+    {label:'Inventory finalised (22 units)', done:true},
+    {label:'Devices shipped & tracked', done:true},
+    {label:'MAC verification & provisioning', done:false},
+  ]},
+  {section:'Training Completion', items:[
+    {label:'Training roster submitted', done:true},
+    {label:'Front Desk certification (≥95%)', done:false},
+    {label:'Admin Q&A session scheduled', done:true},
+  ]},
+  {section:'Go-Live Readiness', items:[
+    {label:'Call flow v2 approved by customer', done:false},
+    {label:'Port FOC date confirmed', done:false},
+    {label:'Pre-Go-Live war-room checklist signed-off', done:false},
+  ]},
+  {section:'CSM Handoff', items:[
+    {label:'Handoff package prepared (Hamna S.)', done:false},
+    {label:'Day-20 review scheduled', done:false},
+  ]},
+];
+
+/* ============================================================
+   Render helpers
+   ============================================================ */
+function el(tag, attrs={}, html=''){
+  const e=document.createElement(tag);
+  for(const k in attrs){
+    if(k==='class') e.className=attrs[k];
+    else if(k==='html') e.innerHTML=attrs[k];
+    else e.setAttribute(k,attrs[k]);
+  }
+  if(html) e.innerHTML=html;
+  return e;
+}
+function ico(id, cls=''){return `<svg class="${cls}"><use href="#${id}"/></svg>`;}
+function avatar(initials, cls=''){
+  const palettes = {
+    AS:'background:var(--vs-violet-15p);color:var(--vs-violet)',
+    MW:'background:#FEF2E0;color:#D97706',
+    HS:'background:#E5F7EE;color:#16A36B',
+    JP:'background:#E1ECFE;color:#2563EB',
+    KO:'background:#FDE8E8;color:#DC2626',
+    MD:'background:#221C66;color:#fff',
+    RR:'background:#A49DF0;color:#fff',
+  };
+  return `<div class="avatar-sm ${cls}" style="${palettes[initials]||palettes.AS}">${initials}</div>`;
+}
+function teamStack(arr){
+  return `<div class="avatar-stack">${arr.map(a=>avatar(a)).join('')}</div>`;
+}
+function pillForSLA(s, label){
+  const map={ok:'pill-ok',warn:'pill-warn',bad:'pill-danger'};
+  return `<span class="pill ${map[s]||'pill-muted'}"><span class="dot"></span> ${label||s}</span>`;
+}
+function geoPill(g){
+  const colors={US:'pill-info',UK:'pill-violet',AU:'pill-ok'};
+  return `<span class="pill ${colors[g]||'pill-muted'}">${g}</span>`;
+}
+
+/* Stages row */
+const stagesRow = document.getElementById('stages-row');
+STAGES.forEach(s=>{
+  stagesRow.appendChild(el('div',{class:'stage'},`
+    <div class="stage-num">${s.count}</div>
+    <div class="stage-name">${s.name}</div>
+    <div class="stage-bar"><span style="width:${s.fill}%"></span></div>
+  `));
+});
+
+/* Accounts table (dashboard small) */
+function renderAccountsTable(target, rows){
+  const t=document.getElementById(target);
+  t.innerHTML=`
+    <thead><tr>
+      <th>Account</th><th>Stage</th><th>Progress</th><th>Go-Live</th>
+      <th>Owner</th><th>SLA</th><th></th>
+    </tr></thead><tbody></tbody>`;
+  const tb=t.querySelector('tbody');
+  rows.forEach(a=>{
+    tb.appendChild(el('tr',{},`
+      <td>
+        <div class="cust">
+          <div class="cust-logo">${a.name.split(' ').slice(0,2).map(w=>w[0]).join('')}</div>
+          <div>
+            <div class="cust-name">${a.name}</div>
+            <div class="cust-sub">${a.users} users · ${a.geo} · ${a.arr}</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="pill pill-violet"><span class="dot"></span> ${a.stage}</span></td>
+      <td><div class="progress"><div class="progress-bar"><span style="width:${a.progress}%"></span></div><div class="progress-val">${a.progress}%</div></div></td>
+      <td>${a.go}</td>
+      <td>${teamStack(a.team)}</td>
+      <td>${a.sla==='ok'?pillForSLA('ok','On track'):a.sla==='warn'?pillForSLA('warn','SLA risk'):pillForSLA('bad','Breach')}</td>
+      <td class="text-r"><button class="btn btn-ghost">${ico('i-arrow-r')}</button></td>
+    `));
+  });
+}
+renderAccountsTable('accountsTable', ACCOUNTS.slice(0,5));
+renderAccountsTable('accountsFull', ACCOUNTS);
+
+/* SLA list (dashboard) */
+const slaList=document.getElementById('slaList');
+[
+  {acct:'Riverside Pediatrics', issue:'Network gap discovered', age:'4h', pri:'P0', cls:'bad'},
+  {acct:'Bayside Family Dental', issue:'CSR awaiting carrier', age:'2d', pri:'P1', cls:'warn'},
+  {acct:'Cooper Family Practice', issue:'Missing IT contact', age:'3d', pri:'P1', cls:'warn'},
+  {acct:'Manchester Vision', issue:'Training Q&A overdue', age:'1d', pri:'P2', cls:'warn'},
+  {acct:'Sydney Smile Studios', issue:'Device shipment delayed', age:'8h', pri:'P2', cls:'ok'},
+].forEach(s=>{
+  slaList.appendChild(el('div',{class:'action'},`
+    <div class="action-ico" style="background:${s.cls==='bad'?'var(--danger-bg)':s.cls==='warn'?'var(--warn-bg)':'var(--info-bg)'};color:${s.cls==='bad'?'var(--danger)':s.cls==='warn'?'var(--warn)':'var(--info)'}">${ico('i-warn')}</div>
+    <div class="flex-1">
+      <div class="action-name">${s.issue}</div>
+      <div class="action-meta">${s.acct} · ${s.pri} · aging ${s.age}</div>
+    </div>
+    <button class="btn btn-secondary">Resolve</button>
+  `));
+});
+
+/* SLA monitor */
+const slaMonitor=document.getElementById('slaMonitor');
+[
+  {label:'Kickoff scheduling', target:'24h', value:'18h', cls:'ok'},
+  {label:'Port submission',     target:'5 days', value:'2d overdue', cls:'bad'},
+  {label:'Training completion', target:'10 days', value:'4d remaining', cls:'ok'},
+  {label:'P0 escalation response', target:'15 min', value:'8 min', cls:'ok'},
+  {label:'P1 escalation response', target:'1h', value:'34m', cls:'ok'},
+  {label:'Document review',     target:'2 days', value:'1d 8h', cls:'warn'},
+].forEach(s=>{
+  slaMonitor.appendChild(el('div',{class:'action'},`
+    <div class="action-ico"><svg><use href="#i-clock"/></svg></div>
+    <div class="flex-1">
+      <div class="action-name">${s.label}</div>
+      <div class="action-meta">SLA: ${s.target}</div>
+    </div>
+    <span class="sla ${s.cls}">${ico('i-clock')} ${s.value}</span>
+  `));
+});
+
+/* Milestones rows */
+const msStages = [
+  {n:'1',name:'Intake',date:'May 02', state:'done'},
+  {n:'2',name:'Kickoff',date:'May 02', state:'done'},
+  {n:'3',name:'Documentation',date:'May 06', state:'done'},
+  {n:'4',name:'Porting',date:'May 27', state:'done'},
+  {n:'5',name:'Workflow',date:'May 19', state:'done'},
+  {n:'6',name:'Training',date:'May 30', state:'on'},
+  {n:'7',name:'Pre-Go-Live',date:'Jun 02', state:''},
+  {n:'8',name:'Go-Live',date:'Jun 04', state:''},
+  {n:'9',name:'Day 3',date:'Jun 07', state:''},
+  {n:'10',name:'Day 7',date:'Jun 11', state:''},
+  {n:'11',name:'Day 20',date:'Jun 24', state:''},
+];
+function renderMS(id){
+  const r=document.getElementById(id); if(!r) return;
+  msStages.forEach((m,i)=>{
+    const node = el('div',{class:`ms ${m.state}`},`
+      <div class="ms-step">
+        <div class="ms-circle">${m.state==='done'?'✓':m.n}</div>
+      </div>
+      <div class="ms-name">${m.name}</div>
+      <div class="ms-date">${m.date}</div>
+    `);
+    r.appendChild(node);
+  });
+}
+renderMS('msRow');
+renderMS('msRowAcct');
+
+/* Kanban */
+const kanban = document.getElementById('kanban');
+const accountsByStage = {};
+ACCOUNTS.forEach(a=>{ (accountsByStage[a.stage] = accountsByStage[a.stage] || []).push(a); });
+const kanbanStages = STAGES.slice(0, 11).map(s=>s.name);
+kanbanStages.forEach((stageName, idx)=>{
+  const accts = ACCOUNTS.filter(a=>a.stage === stageName);
+  const col = el('div',{class:'kcol'});
+  col.innerHTML = `
+    <div class="kcol-h">
+      <span class="dot" style="background:${STAGES[idx].dot}"></span>
+      <span class="name">${stageName}</span>
+      <span class="count">${accts.length}</span>
+    </div>
+    <div class="kcol-cards"></div>
+  `;
+  const cards = col.querySelector('.kcol-cards');
+  if(accts.length===0){
+    cards.innerHTML = `<div style="padding:14px;text-align:center;color:var(--ink-400);font-size:12px">No accounts</div>`;
+  }
+  accts.forEach(a=>{
+    cards.appendChild(el('div',{class:'kcard'},`
+      <div class="kcard-h">
+        <div class="cust-logo" style="width:28px;height:28px;border-radius:7px;font-size:11px">${a.name.split(' ').slice(0,2).map(w=>w[0]).join('')}</div>
+        <div class="kcard-name">${a.name}</div>
+      </div>
+      <div class="kcard-meta">${geoPill(a.geo)} <span>${a.users} users</span> <span>${a.arr}</span></div>
+      <div class="progress" style="margin-top:2px"><div class="progress-bar" style="flex:1"><span style="width:${a.progress}%"></span></div><div class="progress-val">${a.progress}%</div></div>
+      <div class="kcard-foot">
+        ${teamStack(a.team)}
+        <span class="sla ${a.sla}">${ico('i-clock')} ${a.go}</span>
+      </div>
+    `));
+  });
+  kanban.appendChild(col);
+});
+
+/* Checklist */
+const checklist=document.getElementById('checklist');
+CHECKLIST.forEach(sec=>{
+  const block = el('div',{},`
+    <div style="font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-700);margin:14px 0 8px">${sec.section}</div>
+  `);
+  sec.items.forEach(it=>{
+    block.appendChild(el('div',{class:'flex',style:'padding:8px 0;border-bottom:1px solid var(--line)'},`
+      <div style="width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;${it.done?'background:var(--vs-violet);color:#fff':'background:#fff;border:1.5px solid var(--ink-200);color:transparent'}">${it.done?'✓':''}</div>
+      <div style="flex:1;${it.done?'color:var(--ink-500);text-decoration:line-through':''}">${it.label}</div>
+      ${it.done?'<span class="pill pill-ok"><span class="dot"></span> Done</span>':'<span class="pill pill-muted"><span class="dot"></span> Pending</span>'}
+    `));
+  });
+  checklist.appendChild(block);
+});
+
+/* Docs */
+function renderDocs(targetId, rows){
+  const t=document.getElementById(targetId); if(!t) return;
+  rows.forEach(d=>{
+    const pill = {ok:'pill-ok', warn:'pill-warn', info:'pill-info'}[d.status]||'pill-muted';
+    t.appendChild(el('div',{class:'doc'},`
+      <div class="doc-ico">${ico('i-doc')}</div>
+      <div class="flex-1">
+        <div class="doc-name">${d.name}</div>
+        <div class="doc-meta">${d.meta}</div>
+      </div>
+      <span class="pill ${pill}"><span class="dot"></span> ${d.label}</span>
+      <div class="doc-actions"><button class="icon-btn">${ico('i-download')}</button></div>
+    `));
+  });
+}
+renderDocs('docList', DOCS);
+renderDocs('docGlobal', DOCS.concat([
+  {name:'MSA — Coastal Veterinary.pdf', meta:'Contract · v3.1 · May 10', status:'ok', label:'Approved'},
+  {name:'Network Diagram — Sydney HQ', meta:'Customer upload · May 18', status:'ok', label:'Approved'},
+  {name:'Holiday Schedule 2026.xlsx', meta:'Customer upload · 12 dates', status:'ok', label:'Approved'},
+  {name:'Cooper Family — IT Contact', meta:'Missing · escalated', status:'warn', label:'Missing'},
+]));
+
+/* Tasks tables */
+function renderTasks(id, rows){
+  const t=document.getElementById(id); if(!t) return;
+  t.innerHTML=`<thead><tr>
+    <th>Task</th><th>Account</th><th>Stage</th><th>Owner</th><th>SLA</th><th>Due</th><th></th>
+  </tr></thead><tbody></tbody>`;
+  const tb=t.querySelector('tbody');
+  rows.forEach(x=>{
+    tb.appendChild(el('tr',{},`
+      <td><div style="font-weight:600">${x.name}</div><div class="muted">${x.id}</div></td>
+      <td>${x.account}</td>
+      <td><span class="pill pill-violet"><span class="dot"></span> ${x.stage}</span></td>
+      <td>${avatar(x.owner)}</td>
+      <td><span class="sla ${x.slaCls}">${ico('i-clock')} ${x.sla}</span></td>
+      <td>${x.due}</td>
+      <td class="text-r"><button class="btn btn-ghost">${ico('i-arrow-r')}</button></td>
+    `));
+  });
+}
+renderTasks('taskTable', TASKS);
+renderTasks('taskTableAcct', TASKS.filter(t=>t.account.startsWith('Bayside')));
+
+/* Escalations */
+const escT = document.getElementById('escTable');
+escT.innerHTML=`<thead><tr>
+  <th>ID</th><th>Priority</th><th>Account</th><th>Reason</th><th>Owner</th><th>Age</th><th>Status</th><th></th>
+</tr></thead><tbody></tbody>`;
+const escTB = escT.querySelector('tbody');
+ESCALATIONS.forEach(e=>{
+  const pp = e.priority==='P0' ? 'pill-danger' : 'pill-warn';
+  escTB.appendChild(el('tr',{},`
+    <td><strong>${e.id}</strong></td>
+    <td><span class="pill ${pp}"><span class="dot"></span> ${e.priority}</span></td>
+    <td>${e.account}</td>
+    <td>${e.reason}</td>
+    <td>${avatar(e.owner)}</td>
+    <td><span class="sla ${e.priority==='P0'?'bad':'warn'}">${ico('i-clock')} ${e.age}</span></td>
+    <td><span class="pill pill-violet"><span class="dot"></span> ${e.status}</span></td>
+    <td class="text-r"><button class="btn btn-secondary">Open</button></td>
+  `));
+});
+
+/* Training */
+function renderTrain(id, rows){
+  const t=document.getElementById(id); if(!t) return;
+  rows.forEach(tr=>{
+    t.appendChild(el('div',{class:'train'},`
+      <div class="train-thumb">${ico('i-play')}</div>
+      <div class="train-body">
+        <div class="train-title">${tr.title}</div>
+        <div class="train-meta">${tr.meta}</div>
+        <div style="margin-top:auto">${tr.done?'<span class="pill pill-ok"><span class="dot"></span> Completed</span>':'<span class="pill pill-violet"><span class="dot"></span> Continue</span>'}</div>
+      </div>
+    `));
+  });
+}
+renderTrain('trainAll', TRAININGS);
+renderTrain('trainFeatured', TRAININGS.slice(0,3));
+renderTrain('trainGridAcct', TRAININGS.slice(0,6));
+
+/* Comm threads */
+const threadsEl = document.getElementById('threads');
+THREADS.forEach(t=>{
+  threadsEl.appendChild(el('div',{class:'flex',style:`gap:10px;padding:10px;border-radius:9px;cursor:pointer;${t.active?'background:var(--vs-violet-15p)':''}`},`
+    <div class="cust-logo" style="width:32px;height:32px;font-size:11px">${t.name.split(' ').slice(0,2).map(w=>w[0]).join('')}</div>
+    <div class="flex-1" style="min-width:0">
+      <div style="display:flex;align-items:center;gap:6px"><div style="font-weight:600;font-size:13px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.name}</div><div class="muted nowrap">${t.when}</div></div>
+      <div class="muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.last}</div>
+    </div>
+    ${t.unread?`<div style="background:var(--vs-violet);color:#fff;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px">${t.unread}</div>`:''}
+  `));
+});
+
+function renderComm(id){
+  const c=document.getElementById(id); if(!c) return;
+  COMMS.forEach(m=>{
+    c.appendChild(el('div',{class:`msg ${m.you?'you':''}`},`
+      ${avatar(m.initials)}
+      <div>
+        <div class="msg-from">${m.from} <span class="when">${m.when}</span></div>
+        <div class="msg-bubble">${m.text}</div>
+      </div>
+    `));
+  });
+}
+renderComm('commThreadMain');
+renderComm('commThreadAcct');
+
+/* Account timeline */
+const tl = document.getElementById('acctTimeline');
+TIMELINE.forEach(t=>{
+  tl.appendChild(el('div',{class:'tl-item'},`
+    <div class="tl-dot ${t.done?'done':''} ${t.warn?'warn':''}"></div>
+    <div class="tl-title">${t.title}</div>
+    <div class="tl-meta">${t.meta}</div>
+  `));
+});
+
+/* ============================================================
+   Charts
+   ============================================================ */
+function spark(id, data, color){
+  const c=document.getElementById(id); if(!c) return;
+  new Chart(c.getContext('2d'),{
+    type:'line',
+    data:{labels:data.map((_,i)=>i),datasets:[{data,borderColor:color,backgroundColor:color+'33',fill:true,tension:.4,pointRadius:0,borderWidth:1.5}]},
+    options:{plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false}},responsive:true,maintainAspectRatio:false}
+  });
+}
+spark('spark1',[6,8,9,11,13,14,16,18,20,22],'#FFFFFF');
+spark('spark2',[180,210,240,260,310,360,400,430,460,486],'#4A3CE1');
+spark('spark3',[93,94,93,95,94,95,96,95,96,96.4],'#16A36B');
+spark('spark4',[14,13.6,13,12.8,12.2,12,11.8,11.6,11.5,11.4],'#4A3CE1');
+spark('spark5',[2,3,4,3,5,4,3,4,3,3],'#DC2626');
+
+new Chart(document.getElementById('trendChart').getContext('2d'),{
+  type:'bar',
+  data:{
+    labels:['Wk 16','Wk 17','Wk 18','Wk 19','Wk 20','Wk 21'],
+    datasets:[
+      {label:'Actual go-lives', data:[3,5,4,6,5,7], backgroundColor:'#4A3CE1', borderRadius:6, barThickness:18},
+      {label:'Forecast', data:[4,4,5,5,6,6], backgroundColor:'#E4E2FB', borderRadius:6, barThickness:18},
+    ]
+  },
+  options:{
+    plugins:{legend:{position:'bottom',labels:{boxWidth:10,boxHeight:10,font:{family:'Inter',size:11},color:'#5A5E7A'}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{family:'Inter',size:11},color:'#7E83A0'}},
+      y:{grid:{color:'#EEF0F7'},ticks:{font:{family:'Inter',size:11},color:'#7E83A0',stepSize:2}}
+    },
+    responsive:true,maintainAspectRatio:false
+  }
+});
+
+new Chart(document.getElementById('geoChart').getContext('2d'),{
+  type:'doughnut',
+  data:{
+    labels:['US','UK','AU'],
+    datasets:[{data:[16,7,5], backgroundColor:['#4A3CE1','#A49DF0','#221C66'], borderWidth:0}]
+  },
+  options:{
+    cutout:'70%',
+    plugins:{legend:{position:'bottom',labels:{boxWidth:10,boxHeight:10,font:{family:'Inter',size:11},color:'#5A5E7A'}}},
+    responsive:true,maintainAspectRatio:false
+  }
+});
+
+/* ============================================================
+   Navigation
+   ============================================================ */
+const VIEWS = ['dashboard','pipeline','accounts','account-detail','tasks','documents','escalations','training','comm'];
+const VIEW_LABELS = {dashboard:'Dashboard',pipeline:'Pipeline',accounts:'Accounts','account-detail':'Account · Bayside Family Dental',tasks:'Tasks & SLAs',documents:'Documents',escalations:'Escalations',training:'Training Hub',comm:'Communication'};
+
+function showView(v){
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on', s.dataset.view===v));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active', n.dataset.view===v));
+  document.getElementById('crumb-cur').textContent = VIEW_LABELS[v]||v;
+  window.scrollTo({top:0,behavior:'instant'});
+}
+document.querySelectorAll('.nav-item').forEach(n=>{
+  n.addEventListener('click', ()=> showView(n.dataset.view));
+});
+
+/* Tabs */
+document.querySelectorAll('.tabs').forEach(group=>{
+  group.querySelectorAll('.tab').forEach(t=>{
+    t.addEventListener('click', ()=>{
+      const tabKey = t.dataset.tab;
+      group.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x===t));
+      document.querySelectorAll('.tabpane').forEach(p=>{
+        p.style.display = p.dataset.tab===tabKey ? '' : 'none';
+      });
+    });
+  });
+});
+
+/* Role switch */
+document.querySelectorAll('.role-switch button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const role = btn.dataset.role;
+    document.querySelectorAll('.role-switch button').forEach(b=>b.classList.toggle('on', b===btn));
+    document.body.classList.remove('role-internal','role-customer');
+    document.body.classList.add('role-'+role);
+    // Hide internal-only views when in customer role
+    const customerAllowed = ['dashboard','account-detail','tasks','documents','training','comm'];
+    document.querySelectorAll('.nav-item').forEach(n=>{
+      const v = n.dataset.view;
+      if(role==='customer' && v && !customerAllowed.includes(v)){
+        n.style.display='none';
+      } else {
+        n.style.display='';
+      }
+    });
+    // Show role-specific content blocks
+    document.querySelectorAll('.role-customer-only').forEach(e=>{
+      e.style.display = role==='customer' ? '' : 'none';
+    });
+    document.querySelectorAll('.role-internal-only').forEach(e=>{
+      e.style.display = role==='internal' ? '' : 'none';
+    });
+    // Default to dashboard
+    showView('dashboard');
+  });
+});
+
+/* Init: trigger initial role visibility */
+(function init(){
+  document.querySelectorAll('.role-customer-only').forEach(e=> e.style.display='none');
+})();
+</script>
+</body>
+</html>
